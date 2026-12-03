@@ -5,7 +5,7 @@ keywords: GUI
           stand-in widgets
           approach
 description: Essay on a new proposed approach to graphical user interfaces (GUIs) called GUIFT or stand-in widgets
-publish-date: 2026-11-16
+publish-date: 2026-12-05
 include-comment-section: True
 
 
@@ -68,7 +68,7 @@ However, there other problematic aspects to consider. For instance, it is not en
 
 Because of that, applications using the GUIFT/stand-in widgets approach should be more flexible by allowing users to provide hints regarding which widgets to use and which excerpts those widgets should stand-in for. It might even be possible to be more versatile to allow multiple widgets to manage the same excerpt, for extra functionality. For instance, you could have an entry widget to edit numeric values and another button widget that generates a random numeric value, both managing the same value. This way when the user wants to type a value on purpose it could use the entry and when that same user wants to experiment with random values they could use the button to produce a random value instead.
 
-As GUIFT/stand-in widget is just an approach and not tied to languages, paradigms, platforms, tools, etc., how that is done is left for the developer to decide.
+As GUIFT/stand-in widgets is just an approach and not tied to languages, paradigms, platforms, tools, etc., how that is done is left for the developer to decide.
 
 I'll just end up this section with some extra pieces of advice that I think would help the implementation.
 
@@ -91,9 +91,13 @@ No need to design and manage different layouts for constantly evolving graphical
 - laying out the text and the requested widgets as defined by the users
 
 
-## Use-case: Panda3D Stand-in Widget Shader Interface (p3dswshi)
+## Use-case: swshi (sushi), a GLSL code/shader editor and viewer
 
-Now let's explore a real published piece of software called p3dswshi (pronounced p-three-d sushi, stands for Panda3D stand-in widget shader interface), which employs the GUIFT/stand-in widget approach.
+Now let's explore a real published piece of software which employs the GUIFT/stand-in widgets approach, called swshi (sushi) which stands for **S**tand-in **W**idgets **SH**ader **I**nterface.
+
+More precisely, it is called p3dswshi (the "p3d" parts is short for Panda3D, because it is implemented on top of the Panda3D framework, used with the Python programming language).
+
+It allows users to see and edit the GLSL code using widgets, as well as visualize the corresponding shaders running in real time, all within the Panda3D framework.
 
 <!-- 
 
