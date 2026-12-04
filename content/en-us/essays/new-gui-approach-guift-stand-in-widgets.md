@@ -70,7 +70,10 @@ Because of that, applications using the GUIFT/stand-in widgets approach should b
 
 As GUIFT/stand-in widgets is just an approach and not tied to languages, paradigms, platforms, tools, etc., how that is done is left for the developer to decide.
 
-I'll just end up this section with some extra pieces of advice that I think would help the implementation.
+
+### Extra advice
+
+Although GUIFT/stand-in widgets are not tied to any particular designs, in this brief section I'll present some extra pieces of advice that I think would help implementations.
 
 First, for the hints provided by users, make it as simple as possible and as non-disruptive as possible for the contents of the text in question. For instance, as well see in a section further ahead, I developed a GUIFT/Stand-in widget software to edit GLSL code (shader code) and I use comments as hints specifying which widgets to use. Since comments in GLSL code are ignored, such hints are non-disruptive to the normal usage of that text.
 
@@ -81,7 +84,7 @@ The second advice is to actually avoid guessing which widgets to use. It is fine
 In programming, I believe it is best to avoid assuming you'll guess right. Instead, focus on providing what the user requests.
 
 
-### Summary
+### Summary of GUIFT/stand-in widgets
 
 In summary, the GUIFT/stand-in widgets approach allow developers to provide GUI interfaces to their users without the need to manage as much GUI code.
 
@@ -99,13 +102,64 @@ More precisely, it is called p3dswshi (the "p3d" parts is short for Panda3D, bec
 
 It allows users to see and edit the GLSL code using widgets, as well as visualize the corresponding shaders running in real time, all within the Panda3D framework.
 
+
+### Presenting the app
+
+In the GIF below you can see the app in action. In it, the mouse pointer is used to drag on the widgets to change the values on the GLSL code for a fragment shader. The code updates instantly and the shader is also regenerated and reapplied to the visuals, showing the changes in real time.
+
 <!-- 
 
 ### TODO
-
-Finish writing section
+### add GIF here
 
 -->
+
+In order to edit their own shaders on the app the users need to follow 02 steps.
+
+First, they need to provide their own vertex and fragment shader files and edit a very tiny script template that they use to set up their custom visualization (the script itself has 230 lines, of which only 30 are actual code and the rest is documentation surrounding and explaining those lines of code).
+
+After that, all they need is to add comments to their shader files indicating where to put a widget and optional extra configurations for that widget.
+
+For instance, this is an excerpt of the fragment shader file shown in the GIF:
+
+```
+const float outerRadius = 0.65; // swshi: unit float slider
+const float innerRadius = 0.3; // swshi: unit float slider; value_range=300
+```
+
+Those comments tell p3dswshi to put a "unit float slider" widget on the line with the `outerRadius` constant and another "unit float slider" on the line with the `innerRadius` constant. Unit float slider is a widget that allows the user to pick a floating value such that `0.0 <= value <= 1.0`.
+
+Note that the comment on the line of the `innerRadius` constant also requests the value range of the widget to be 300, instead of the default one. This means the draggable area of the slide will be 300 pixels wide, providing a higher precision of the values provided in that `0.0 <= value <= 1.0` range.
+
+
+### Analysis (pros and cons)
+
+Rather than dividing this section further into separate pros and cons subsections, I'll present the pros and cons together as I discuss each relevant detail of the analysis of this use case.
+
+First of all the whole p3dswshi app consists of only roughly 250 Kb of code plus a bit more than 1Mb of data (the vast majority of which consists of font files). Of course it should increase more and more as time goes, but look at what can already be achieve with so little code. Also, the future increase in size expected is mostly due to the addition of new kinds of widgets. Not many complex subsystems need to be added, just modular widgets whose functionality consists of editing and holding specific kinds of values.
+
+The reason for that is that there isn't actually much GUI code to manage. One immediate advantage of the GUIFT approach, as we already discussed, is that you only need to build a base on top of which the text and the widgets are displayed. All the rest is generated automatically for each file the user loads, according to the comments contained on the files.
+
+This means that despite being a simple app, it can load and edit very complex GLSL code with complex configurations of widgets to edit the underlying values. All of that supported complexity comes at way less cost than we'd incur if we were to build a full-fledged shader editor app.
+
+Let me give more useful context on this project to help our analysis: one of my goals in the future is to actually create a full-fleded node-based shader editor for Panda3D. I probably already have most of the skills needed to build all the GUI code for the project, but because I lack in graphics programming knowledge, I need to study a lot more in order to be able to actually write that GUI code. In other words, I know how to build the GUI, but I lack the knowledge of graphics programming to direct that skill into building an effective app.
+
+That's why I set out to just keep studying shaders, their pipeline and also graphics programming in general, while gathering ideas and also studying existing solutions in order to learn from their success/failures/mistakes.
+
+If I were to keep just studying I would probably attain the needed knowledge in a year or so, and need a couple more years to build it (because I also split my time between a few open-source projects I created and maintain). However, with way less time one can understand just enough about...
+
+- GLSL code (the shader language used here)
+- the shader pipeline
+- GUI coding in Panda3D (I actually spinned my own custom solution)
+
+<!--
+### TODO
+### keep writing
+-->
+
+Because a shader pipeline
+
+
 
 
 ## Final words
