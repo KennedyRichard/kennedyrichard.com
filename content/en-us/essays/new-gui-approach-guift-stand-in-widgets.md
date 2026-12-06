@@ -102,19 +102,18 @@ Now let's explore a real published piece of software which employs the GUIFT/sta
 
 More precisely, it is called p3dswshi (the "p3d" parts is short for Panda3D, because it is implemented on top of the Panda3D framework, used with the Python programming language).
 
-It allows users to see and edit the GLSL code using widgets, as well as visualize the corresponding shaders running in real time, all within the Panda3D framework.
+It allows users to see and edit the GLSL code using widgets, as well as visualize the corresponding shaders running in real time, all within the Panda3D framework. At the time of writing it just reached version 1.0 beta and should've been released to the public almost simultaneously with the release of this essay.
 
 
 ### Presenting the app
 
 In the GIF below you can see the app in action. In it, the mouse pointer is used to drag on the widgets to change the values on the GLSL code for a fragment shader. The code updates instantly and the shader is also regenerated and reapplied to the visuals, showing the changes in real time.
 
-<!-- 
+<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the unit float slider widgets)." src="https://i.imgur.com/GazvIoh.gif" />
 
-### TODO
-### add GIF here
+<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the int float entry widget)." src="https://i.imgur.com/L03luDL.gif" />
 
--->
+<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the color selector widget)." src="https://i.imgur.com/LXSjh5m.gif" />
 
 In order to edit their own shaders on the app the users need to follow 02 steps.
 
@@ -154,7 +153,7 @@ If I were to keep just studying I would probably attain the needed knowledge in 
 - the shader pipeline
 - GUI coding in Panda3D (I actually spinned my own custom solution)
 
-...in order to build a GUIFT interface to GLSL code that also doubles down as a real-time visualization of that code.
+...in order to build a GUIFT interface to GLSL code that also doubles down as a real-time visualization of that code. In fact, it took me roughly 04 months to create swshi and reach version 1.0 beta.
 
 And now, just like that, by employing the GUIFT/stand-in widgets approach, each GLSL vertex or fragment shader file can become is its own GUI. It is like for the price of creating a single interface I was reward with innumerable interfaces, each tailored to the specific GLSL file from which it is born (according to the user choices of widgets).
 
@@ -186,21 +185,16 @@ In other words, just because swshi is a project of smaller scope compared to a n
 
 All of this also means that even when I create a node-based shader editor, swshi will still be valuable on its own. There's another plus: by the time I get to a point where I'm able to create a full-fledged node-based shader editor, I'll already have created a lot of widgets from my work on swshi, widgets that I can use on the node editor as well.
 
-<!--
+Since by the time this essay is released swshi itself will have been release almost at the same time, there's still a lot of feedback from users and the Panda3D community that I have to gather in order to improve this analysis even more. Nonetheless, regardless of reception, adoption and feedback, I think this is a project that provides a lot considering its relative small size and small scope/complexity, being able to turn almost any GLSL file into a interface for its own edition, with accompanying real-time visualization and relative ease to place and configure widgets for the edition.
 
-### TODO
-### mentioned what's missing:
-### - how much time it took
-### - that it is in beta
-### - that I'm still to improve it with feedback from users, since the app will be published almost at the same time as this essay;
--->
+Morever, its also an important stepping stone in my journey towards grasping graphics programming and creating the full-fledged node-based shader editor for Panda3D.
 
 
 ## Final words
 
 As explored here, once you develop a good base of widgets and the underlying services to manage them and lay them in a 2D interface according to hints provided by users, you'll have a powerful and flexible application that follows the GUIFT/stand-in widgets approach.
 
-It will be as though every piece of text that your app can load and edit works as its own distinct application. Instead of delivering GUI software whose geometry/layout/GUI subsystems you'll have to maintain indefinitely, you'll only have to focus on working on the individual pieces (widgets) that make it up and let your users take advantage of your app to instantly lay out 2D interfaces to edit their text just like they are putting Lego pieces together.
+It will be as though every piece of text that your app can load and edit works as its own distinct application. Instead of delivering GUI software whose geometry/layout/GUI subsystems you'll have to maintain indefinitely, you'll only have to focus on working on the individual pieces (widgets) that make it up and let your users take advantage of your app to instantly lay out 2D interfaces to edit their text just as though they are putting Lego pieces together.
 
 More importantly, there'll be no need for GUI programming for your users to be able to access a custom GUI built for their needs with the requested widgets.
 
