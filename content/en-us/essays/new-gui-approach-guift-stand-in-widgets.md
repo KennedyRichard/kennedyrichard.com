@@ -123,7 +123,7 @@ After that, all they need is to add comments to their shader files indicating wh
 
 For instance, this is an excerpt of the fragment shader file shown in the GIF:
 
-```
+```glsl
 const float outerRadius = 0.65; // swshi: unit float slider
 const float innerRadius = 0.3; // swshi: unit float slider; value_range=300
 ```
