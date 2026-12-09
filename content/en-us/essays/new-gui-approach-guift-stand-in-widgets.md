@@ -109,11 +109,11 @@ It allows users to see and edit the GLSL code using widgets, as well as visualiz
 
 In the GIF below you can see the app in action. In it, the mouse pointer is used to drag on the widgets to change the values on the GLSL code for a fragment shader. The code updates instantly and the shader is also regenerated and reapplied to the visuals, showing the changes in real time.
 
-<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the unit float slider widgets)." src="https://i.imgur.com/GazvIoh.gif" />
+<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the unit float slider widgets)." src="https://i.imgur.com/OYR8qf9.gif" />
 
-<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the int float entry widget)." src="https://i.imgur.com/L03luDL.gif" />
+<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the int float entry widget)." src="https://i.imgur.com/74yCmMf.gif" />
 
-<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the color selector widget)." src="https://i.imgur.com/LXSjh5m.gif" />
+<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the color selector widget)." src="https://i.imgur.com/Rd8pciD.gif" />
 
 In order to edit their own shaders on the app the users need to follow 02 steps.
 
