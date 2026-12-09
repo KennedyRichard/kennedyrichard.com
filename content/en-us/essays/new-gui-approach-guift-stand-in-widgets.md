@@ -113,7 +113,7 @@ In the GIF below you can see the app in action. In it, the mouse pointer is used
 
 <img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the int float entry widget)." src="https://i.imgur.com/74yCmMf.gif" />
 
-<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the color selector widget)." src="https://i.imgur.com/Rd8pciD.gif" />
+<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the color selector widget)." src="https://i.imgur.com/0nrVrsJ.gif" />
 
 In order to edit their own shaders on the app the users need to follow 02 steps.
 
