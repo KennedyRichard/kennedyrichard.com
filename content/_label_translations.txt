@@ -154,6 +154,10 @@ post
                     en-us python-doctests-markdown
                     pt-br python-doctests-markdown
 
+                new_gui_approach_guift_stand_in_widgets
+
+                    en-us new-gui-approach-guift-stand-in-widgets
+                    pt-br nova-abordagem-gui-guift-stand-in-widgets
 
 
 redirect_page
@@ -167,3 +171,4 @@ redirect_page
 
         en-us If you weren't redirected automatically, click this link to go to the intended page
         pt-br Se você não foi redirecionado automaticamente, clique neste link para seguir para a página alvo
+

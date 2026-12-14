@@ -1,53 +1,64 @@
 authors: Kennedy Richard S. Guerra
-author-urls: https://kennedyrichard.com
+author-urls: https://kennedyrichard.com/pt-br
+translators: Kennedy Richard S. Guerra
+translator-urls: https://kennedyrichard.com
 keywords: GUI
           GUIFT
           stand-in widgets
-          approach
-description: Essay on a new proposed approach to graphical user interfaces (GUIs) called GUIFT or stand-in widgets
-publish-date: 2026-12-05
+          widgets substitutos
+          abordagem
+          estudo de caso
+          shaders
+          swshi
+          p3dswshi
+description: Ensaio sobre uma nova abordagem proposta para interfaces gráficas (sigla GUI em inglês) chamada GUIFT ou stand-in widgets (widgets substitutos)
+publish-date: 2026-12-15
 include-comment-section: True
 
 
-# Proposing a new approach to graphical user interfaces (GUIs) called GUIFT/stand-in widgets
+# Propondo uma nova abordagem para interfaces gráficas (sigla GUI em inglês) chamada GUIFT ou stand-in widgets (widgets substitutos)
 
-I think it is safe to assume most PC users nowadays interact with their machines via graphical user interfaces (GUIs). It is no surprise, since they offer at least the benefits listed below (when well-managed, of course):
+Acredito ser seguro supor que a maioria das pessoas que usam computadores hoje em dia interajam com suas máquinas por meio de interfaces gráficas (sigla GUI em inglês). Não surpreende, já que elas oferecem ao menos os benefícios listados abaixo (quando bem administradas, claro):
 
-1. Good sensible layout of elements
-1. Widgets that offer efficient and versatile manipulation of values via keyboard and mouse, sometimes other peripherals
-1. More rich graphics than usually provided by terminals and other text-based interfaces
+1. Bom e sensato layout dos elementos
+1. Widgets que oferecem uma manipulação de valores eficiente e versátil por meio de teclado e mouse (às vezes outros periféricos)
+1. Gráficos mais elaborados do que os normalmente oferecidos por terminais (linhas de comando) e outras interfaces baseadas em texto
 
-Although they emulate GUIs by using the terminal capabilities, other interfaces like TUIs (terminal user interfaces) offer similar benefits as well, with the exception, of course, of rich/detailed graphics, since they depend on the terminal display capabilities.
+Ainda que emulem interfaces gráficas utilizando recursos da linha de comando, outras interfaces como interfaces de terminal (sigla TUI em inglês) também oferecem benefícios similares, com exceção, é claro, de gráficos mais elaborados, já que dependem dos recursos gráficos do terminal.
 
-Even so, the benefits remain roughly the same in varying degrees that ultimately depend on each case. Nonetheless, the capability is there for all of those interfaces. Specially and most importantly regarding the two first benefits listed: layout and versatile widgets.
+Mesmo assim, os benefícios continuam mais ou menos os mesmos em graus diferentes que em última análise dependem de cada caso. Não obstante, o potencial existe para todas estas interfaces. Especialmente e mais importante ainda em se tratando dos dois primeiros benefícios listados: layout e widgets versáteis.
 
-However, for software developers, all those benefits come with an extra crucial cost: developing and maintaining a graphical user interface (regardless of whether we are using GUIs, TUIs or other similar tools) is time-consuming at best, even when the developer knows what they are doing. At worst, it may result in an unmaintainable mess. GUI code is not exactly know for being well-designed and tidy.
+No entanto, para desenvolvedores de software, todos esses benefícios vêm com um custo crucial extra: desenvolver e manter uma interface gráfica (independente de utilizarmos interfaces gráficas em si, de terminal ou outras ferramentas similares) consome bastante tempo na melhor das hipóteses, mesmo quando quem desenvolve sabe o que está fazendo. Na pior das hipóteses, pode resultar numa bagunça de manutenção impossível. Código para interfaces gráficas não é exatemente conhecido por ter bom design e ser organizado.
 
-That's why I'd like to propose a new alternative approach to how we usually develop and manage GUIs/TUIs/other similar interfaces. This approach is neither fundamentally better nor worse, but in some cases it may offer vastly superior benefits. Moreover, being an approach, it is not tied to any specific tool/language/paradigm/platform.
+É por isso que gostaria de propor uma nova abordagem alternativa à maneira como costumamos desenvolver e administrar interfaces gráficas (incluindo também interfaces de terminal e outras similares). Essa abordagem não é fundamentalmente melhor nem pior, mas em alguns casos pode oferecer benefícios muito melhores. Além do mais, sendo uma abordagem, não está ligada a nenhuma ferramenta/linguagem/paradigma/plataforma específica.
 
-In the next sections I present this new alternative approach followed by a use-case.
-
-
-## Graphical user interfaces from text (GUIFT) or Stand-in widgets
+Nas próximas seções apresento esta nova abordagem alternativa seguida por um estudo de caso.
 
 
-### Presenting the concept
+## Interfaces gráficas a partir de texto (GUIFT) ou Stand-in widgets (widgets substitutos)
 
-GUIFT (pronounced just like GUI but with the addition of "ft", pronounced like the "ft" in "gift") stands for graphical user interface from text. In other words, this approach consists in the construction of a GUI interface based off of text. It can be prose, code, data, etc., as long as it is text.
+### Apresentando o conceito
 
-Although under the hood text is a unidimensional stream of characters, including the line breaks, which are used to divide this stream further into lines, depending on the text in question, since the line breaks help distribute such stream into 02 dimensions, we already start with a 2D layout. Furthermore, depending on the structure and contents of the text, such layout can be rather elegant.
+GUIFT (pronunciado em inglês assim como GUI, mas coma adição de "ft", pronunciado assim como na palavra "gift") significa interface gráfica a partir de texto (do inglês "graphical user interface from text"). Em outras palavras, esta abordagem consiste na construção de interfaces gráficas baseadas num texto. Pode ser prosa, código, dados, etc., contanto que seja texto.
 
-For instance, take Python code that follows the PEP8 design document. According to such document,
+Ainda que por baixo dos panos texto seja apenas um fluxo ou sequência unidimensional de caracteres, incluindo quebras de linha, que são utilizadas para dividir este fluxo em linhas, dependendo do texto em questão, considerando que as quebras de linha ajudam a distribuir esse fluxo em duas dimensões, já temos desde o início um layout 2D. Adicionalmento, dependendo da estrutura e conteúdo do texto, tal layout pode ser bem elegante.
 
-> Imports are always put at the top of the file, just after any module comments and docstrings, and before module globals and constants. ([PEP8](https://peps.python.org/pep-0008/#imports))
+Por exemplo, considere código Python que segue as convenções de formatação do documento PEP8. De acordo com tal documento,
 
-Just like import statements, many other elements have their place and formatting defined on that design document, resulting in a text document (the Python module) where each or at least most elements are well laid out and can be properly display in a 2D interface, like in text editors and IDEs (integrated development environments).
+> comandos de importação são sempre colocados no topo do arquivo, logo depois de quaisquer comentários e docstrings do módulo, e antes de values globais e constantes. ([PEP8](https://peps.python.org/pep-0008/#imports), tradução livre)
 
-There's more about it: text editors, IDEs and other tools like IMEs (input method editors, used to insert special characters like those of CJK and other languages) are able to provide extra functionality by laying out extra visual elements near the text.
+Assim como comandos de importação, muitos outros elementos têm seu lugar e formatação definidos naquele documento, resultando num documento de texto (o módulo Python) onde cada or ao menos a maioria dos elementos são bem posicionados e podem ser exibidos adequadamente num interface 2D, como em editores de texto e IDEs (ambientes de desenvolvimento integrado).
 
-For instance, text editors and IDEs may offer different alternatives for auto-completion near the text you are typing and IMEs may offer different text candidates based on the keys you have typed so far on your keyboard.
+Há mais que se dizer sobre isso: editores de texto, IDEs e outras ferramentas como IMEs (editores de método de entrada, utilizado para inserir caracteres especiais como aqueles de idiomas como chinês, japonês e coreano) são capazes de oferecer funcionalidades extras por meio do posicionamento de elementos visuais extras próximo ao texto.
 
-This means that, in a sense, even though the typing area of text editors and IDEs is reserved for inserting and editing text, the deployment of other visual elements is already performed within that text space itself.
+Por exemplo, editores de texto e IDEs podem oferecer diferentes alternativas para autocompletar próximo ao texto que você está digitando e IMEs oferecem diferentes alternativas baseado nas teclas que você pressionou até o momento no seu teclado.
+
+Isto significa que, de certo modo, ainda que a área para digitar dos editores de texto e IDEs seja reservada para inserir e editar texto, o emprego de outros elementos visuais já é utilizado dentro desse próprio espaço para o texto.
+
+<!--
+### TODO
+### keep translating from here
+-->
 
 Other software applications offer similar capabilities, like spreadsheets. They also offer an interface where the user can insert text, but that same interface is used to transform that text and generate other visual elements like graphs (pie charts, histograms, etc.). Also, they are made for the edition of tabular and numeric data rather than text per se.
 
@@ -135,7 +146,7 @@ Note that the comment on the line of the `innerRadius` constant also requests th
 
 ### Analysis
 
-Rather than dividing this section further into separate pros and cons subsections, I'll present the pros and cons together as I discuss each relevant detail of the analysis of this use case, specially since what is a pro and con in this case ultimately depends on your needs (I'll explain this in more detail as this discussion advances).
+Rather than dividing this section further into separate pros and cons subsections, I'll present the pros and cons together as I discuss each relevant detail of the analysis of this case study, specially since what is a pro and con in this case ultimately depends on your needs (I'll explain this in more detail as this discussion advances).
 
 First of all the whole p3dswshi app consists of only roughly 250 Kb of code plus a bit more than 1Mb of data (the vast majority of which consists of font files). Of course it should increase more and more as time goes, but look at what can already be achieved with so little code. Also, the future increase in size expected is mostly due to the addition of new kinds of widgets. Not many complex subsystems need to be added, just modular widgets whose functionality consists of editing and holding specific kinds of values.
 
@@ -197,6 +208,10 @@ As explored here, once you develop a good base of widgets and the underlying ser
 It will be as though every piece of text that your app can load and edit works as its own distinct application. Instead of delivering GUI software whose geometry/layout/GUI subsystems you'll have to maintain indefinitely, you'll only have to focus on working on the individual pieces (widgets) that make it up and let your users take advantage of your app to instantly lay out 2D interfaces to edit their text just as though they are putting Lego pieces together.
 
 More importantly, there'll be no need for GUI programming for your users to be able to access a custom GUI built for their needs with the requested widgets.
+
+I believe it is also both desirable and useful that an intermediary approach like GUIFT/stand-in widgets can be conceived, that is, something between fully text-based and fully graphics-based. This way, whenever appropriate, people can choose a middle ground instead of going all in in either direction (specially in the GUI direction which, as we discussed, is more time-consuming and prone to become unmaintainable).
+
+Wouldn't it be great if people could come up with more approaches like that?
 
 If you found this essay interesting and want to help support my work as an open-source maintainer, you can find me on [Patreon](https://patreon.com/KennedyRichard), GitHub [sponsors](https://github.com/sponsors/KennedyRichard) and other websites like those that you can find on [https://indiesmiths.com/donate](https://indiesmiths.com/donate).
 
