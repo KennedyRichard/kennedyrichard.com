@@ -6,17 +6,18 @@ keywords: GUI
           GUIFT
           stand-in widgets
           widgets substitutos
+          widgets representantes
           abordagem
           estudo de caso
           shaders
           swshi
           p3dswshi
-description: Ensaio sobre uma nova abordagem proposta para interfaces gráficas (sigla GUI em inglês) chamada GUIFT ou stand-in widgets (widgets substitutos)
+description: Ensaio sobre uma nova abordagem proposta para interfaces gráficas (sigla GUI em inglês) chamada GUIFT ou stand-in widgets (widgets substitutos/representantes)
 publish-date: 2026-12-15
 include-comment-section: True
 
 
-# Propondo uma nova abordagem para interfaces gráficas (sigla GUI em inglês) chamada GUIFT ou stand-in widgets (widgets substitutos)
+# Propondo uma nova abordagem para interfaces gráficas (sigla GUI em inglês) chamada GUIFT ou stand-in widgets (widgets substitutos/representantes)
 
 Acredito ser seguro supor que a maioria das pessoas que usam computadores hoje em dia interajam com suas máquinas por meio de interfaces gráficas (sigla GUI em inglês). Não surpreende, já que elas oferecem ao menos os benefícios listados abaixo (quando bem administradas, claro):
 
@@ -35,7 +36,7 @@ No entanto, para desenvolvedores de software, todos esses benefícios vêm com u
 Nas próximas seções apresento esta nova abordagem alternativa seguida por um estudo de caso.
 
 
-## Interfaces gráficas a partir de texto (GUIFT) ou Stand-in widgets (widgets substitutos)
+## Interfaces gráficas a partir de texto (GUIFT) ou Stand-in widgets (widgets substitutos/representantes)
 
 ### Apresentando o conceito
 
@@ -55,31 +56,34 @@ Por exemplo, editores de texto e IDEs podem oferecer diferentes alternativas par
 
 Isto significa que, de certo modo, ainda que a área para digitar dos editores de texto e IDEs seja reservada para inserir e editar texto, o emprego de outros elementos visuais já é utilizado dentro desse próprio espaço para o texto.
 
+Outros aplicativos oferecem funcionalidades similares, como planilhas. Elas também oferecem uma interface na qual usuários podem inserir texto, mas essa mesma interface é utilizada para transformar esse texto e gerar outros elementos visuais como gráficos (gráficos de pizza, histogramas, etc.). Adicionalmente, elas são feitas para a edição de dados numéricos e tabulares ao invés de texto por si mesmo.
+
+GUIFT é apenas uma extensão e exploração mais intensa dessas capacidades para texto em geral, não importando se ele representa prosa, código, números, valores, etc. A maneira como essa capacidade é explorada se dá por meio do que eu chamo de stand-in widgets (widgets substitutos/representantes). Stand-in widgets são apenas widgets que representam trechos do texto ligado a eles, isto é, eles agem como substitutos ou representantes para aquela parte do texto, armazenando aquela parte do texto e oferecendo meios para sua edição. Como dissemos há pouco, tais trechos podem representar qualquer tipo de texto: prosa, valores numéricos, etc.
+
+Adicionalmente, o stand-in widget não precisa aparecer no lugar do texto que representa. É também possível simplesmente posicionar o widget próximo dessa parte do texto, de maneira que seja fácil identificar que aquele widget representa aquela parte do texto.
+
+É por isso que você pode chamar esta abordagem tanto GUIFT (seu nome) ou stand-in widgets/widgets substitutos/widgets representantes (o meio pelo qual ela alcança seu propósito).
+
+
+### Explorando as possibilidades
+
 <!--
-### TODO
-### keep translating from here
+### TODO keep translating
 -->
 
-Other software applications offer similar capabilities, like spreadsheets. They also offer an interface where the user can insert text, but that same interface is used to transform that text and generate other visual elements like graphs (pie charts, histograms, etc.). Also, they are made for the edition of tabular and numeric data rather than text per se.
+Na abordagem GUIFT/stand-in widgets os conteúdos editados podem ser considerados tanto a entrada como a saída, como a própria interface de tais sistemas. Isso significa que cada texto (por examplo um documento representado dados JSON) já representam sua própria interface gráfica. É como se cada documento de texto já fosse seu próprio aplicativo sem nenhum esforço extra feito pelo usuário ou desenvolvedor para projetar e manter um layout específico. Uma vez que uma desenvolvedora tenha criado os widgets e serviços para gerí-los, cada documento constrói sua própria interface utilizando os stand-in widgets como se fossem peças de [Lego](https://pt.wikipedia.org/wiki/Lego).
 
-GUIFT is just an extension and more intensive exploration of such capability for text in general, regardless of whether it represents prose, code, numbers, values, etc. The way this capability is explored is via what I call stand-in widgets. Stand-in widgets are just widgets that stand-in for excerpts of the underlying text, that is, they act as replacements or proxies for that piece of text, holding that the piece of text and offering means for its edition. As we just said, such excerpts could represent any kind of text: prose, numeric values, etc.
+No caso de um arquivo JSON, independente de seu real conteúdo, ele pode ser formatado para ser mais legível, tornado ainda mais fácil visualizar seu conteúdo numa interface 2D baseada em texto com um layout legível e conveniente. Você poderia então substituir alguns de seus valores com widgets especializados para edição daquele tipo de valor. Por examplo: um campo de entrada especializado para valores numéricos poderia substituir números e uma caixa de seleção poderia substituir valores booleanos (verdadeiro/falso).
 
-That's why you can call this approach both GUIFT (its name) or stand-in widgets (the means by which it attains its purpose).
+E só com isso, por meio do emprego da abordagem GUIFT/stand-in widgets, cada arquivo JSON pode se tornar sua própria interface gráfica.
 
+No entanto, há mais aspectos a serem considerados. Por examplo, não é suficiente substituir os valores automaticamente. Alguns valores só têm sentido como elementos de um conjunto. Consideremos o formato JSON: a lista `[1.0, 1.0, 1.0]` poderia representar uma cor ou um ponto no espaço tridimensional e em ambos os casos pode ser que substituir os 03 números por 03 campos de entrada não fosse suficiente. Ao invés disso, por examplo, se representasse uma cor, ele deveria ser substituído por um widget que permitisse ao usuário selecionar uma cor. Além disso, só porque todo valor ou conjunto de valores num arquivo JSON pode ser substituído não significa que é de interesse do usuário. Talvez o arquivo seja muito grande, com muitas linhas e valores e o usuário somente queira editar uma pequena parte daquele arquivo. Em tal caso, carregar todos os possíveis widgets seria um desperdício de memória e potencialmente tornaria a sessão de edição lenta a depender da complexidade e uso de recursos dos widgets.
 
-### Exploring the possibilities
+Because of that, applications using the GUIFT/stand-in widgets approach must be more flexible by allowing users to provide hints regarding which widgets to use and which excerpts those widgets should stand-in for. It might even be possible to be more versatile by allowing multiple widgets to manage the same excerpt, for extra functionality. For instance, you could have an entry widget to edit numeric values and another button widget that generates a random numeric value, both managing the same value. This way when the user wants to type a value on purpose they could use the entry and when that same user wants to experiment with random values they could use the button to produce a random value instead.
 
-In the GUIFT/stand-in widgets approach the edited contents double up as both the input, output and interface of such systems. This means each piece of text (for instance, a text document representing JSON data) already double up as its own GUI. It is as though each text document is already its own app without any extra effort from the user or developer to design and maintain a specific layout. Once the developer creates the individual widgets and services that manage them, each text document builds up its own interface using the stand-in widgets as though they were [Lego](https://en.wikipedia.org/wiki/Lego) pieces.
+Por causa disso, aplicações que utilizam a abordagem GUIFT/stand-in widgets devem ser mais flexíveis, permitindo que os usuários forneçam indicações de quais widgets usar e quais trechos tais widgets devem substituir. É até mesmo possível ser mais versátil ao permitir que múltiplos widgets administrem o mesmo trecho, a fim de oferencer funcionalidades extras. Por exemplo, você poderia ter um campo de entrada para editar valores numéricos e outro widget como um botão que gera valores numéricos aleatórios, ambos administrando o mesmo valor. Desse modo quando a usuária quer digitar um valor de propósito ela pode utilizar o campo de entrada e quando aquela mesma usuária quer experimentar com valores aleatórios ela pode ao invés usar o botão para produzir um valor aleatório.
 
-In the case of a JSON file, regardless of its actual contents, it can be pretty-formatted, making it even easier to display its contents in a 2D text-based interface with a readable and convenient layout. You could then replace some of its values with widgets specialized for editing that kind of value. For instance: an entry specialized for numeric values could replace numbers and a checkbox could replace boolean values.
-
-And just like that, by employing the GUIFT/stand-in widgets approach, each JSON file can become is its own GUI.
-
-However, there are more aspects to consider. For instance, it is not enough to automatically replace values. Some values only have meaning as elements of a set. For instance, in JSON, the array `(1.0, 1.0, 1.0)` could represent a color or a position in 3D space, so replacing the 03 numbers by an 03 entries would be wrong. Instead, they should be replaced by a widget that allows the user to select a color. Furthermore, just because every value or set of values in a JSON file can be replaced, it doesn't mean it is of interest to the user. Perhaps the file is very large, with many lines and values and the user only wants to edit a small part of that file. In such case, loading all the possible widgets would be a waste of memory and potentially slow down the editing session depending on complexity and resource usage of the widgets.
-
-Because of that, applications using the GUIFT/stand-in widgets approach should be more flexible by allowing users to provide hints regarding which widgets to use and which excerpts those widgets should stand-in for. It might even be possible to be more versatile to allow multiple widgets to manage the same excerpt, for extra functionality. For instance, you could have an entry widget to edit numeric values and another button widget that generates a random numeric value, both managing the same value. This way when the user wants to type a value on purpose it could use the entry and when that same user wants to experiment with random values they could use the button to produce a random value instead.
-
-As GUIFT/stand-in widgets is just an approach and not tied to languages, paradigms, platforms, tools, etc., how that is done is left for the developer to decide.
+Como GUIFT/stand-in widgets é apenas uma abordagem e não está ligada a linguagens, paradigmas, plataformas, ferramentas, etc., a maneira como isso é feito é decisão de quem desenvolve o software.
 
 
 ### Extra advice
