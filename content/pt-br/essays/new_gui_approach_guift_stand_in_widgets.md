@@ -75,14 +75,12 @@ E só com isso, por meio do emprego da abordagem GUIFT/stand-in widgets, cada ar
 
 No entanto, há mais aspectos a serem considerados. Por exemplo, não é suficiente substituir os valores automaticamente. Alguns valores só têm sentido como elementos de um conjunto. Consideremos o formato JSON: a lista `[1.0, 1.0, 1.0]` poderia representar uma cor ou um ponto no espaço tridimensional e em ambos os casos pode ser que substituir os 03 números por 03 campos de entrada não fosse suficiente. Ao invés disso, por exemplo, se representasse uma cor, ele deveria ser substituído por um widget que permitisse ao usuário selecionar uma cor. Além disso, só porque todo valor ou conjunto de valores num arquivo JSON pode ser substituído não significa que é de interesse do usuário. Talvez o arquivo seja muito grande, com muitas linhas e valores e o usuário somente queira editar uma pequena parte daquele arquivo. Em tal caso, carregar todos os possíveis widgets seria um desperdício de memória e potencialmente tornaria a sessão de edição lenta a depender da complexidade e uso de recursos dos widgets.
 
-Because of that, applications using the GUIFT/stand-in widgets approach must be more flexible by allowing users to provide hints regarding which widgets to use and which excerpts those widgets should stand-in for. It might even be possible to be more versatile by allowing multiple widgets to manage the same excerpt, for extra functionality. For instance, you could have an entry widget to edit numeric values and another button widget that generates a random numeric value, both managing the same value. This way when the user wants to type a value on purpose they could use the entry and when that same user wants to experiment with random values they could use the button to produce a random value instead.
-
 Por causa disso, aplicações que utilizam a abordagem GUIFT/stand-in widgets devem ser mais flexíveis, permitindo que os usuários forneçam pistas de quais widgets usar e quais trechos tais widgets devem substituir. É até mesmo possível ser mais versátil ao permitir que múltiplos widgets administrem o mesmo trecho, a fim de oferencer funcionalidades extras. Por exemplo, você poderia ter um campo de entrada para editar valores numéricos e outro widget como um botão que gera valores numéricos aleatórios, ambos administrando o mesmo valor. Desse modo quando a usuária quer digitar um valor de propósito ela pode utilizar o campo de entrada e quando aquela mesma usuária quer experimentar com valores aleatórios ela pode ao invés usar o botão para produzir um valor aleatório.
 
 Como GUIFT/stand-in widgets é apenas uma abordagem e não está ligada a linguagens, paradigmas, plataformas, ferramentas, etc., a maneira como isso é feito é decisão de quem desenvolve o software.
 
 
-### Extra advice
+### Conselhos extras
 
 Ainda que GUIFT/stand-in widgets não estejam ligados a quaisquer designs em particular, nesta breve seção apresentarei alguns conselhos que acredito que ajudariam implementações dessa abordagem.
 
@@ -99,7 +97,7 @@ Em programação, acredito que é melhor quando evitamos presumir que adivinhare
 Terminarei reiterando o que acabo de dizer na seção anterior: como GUIFT é apenas uma abordagem, use sua criatividade. Por exemplo, ainda que comentários em formatos de código sejam maneiras muito boas de recolher instruções de usuários acerca dos widgets a serem usados, você pode também recolher essas instruções em tempo real (por exemplo, ao permitir que usuários selecionem a parte do texto a ser substituída e fazendo que um menu de popup apareça mostrando uma lista de possíveis widgets para armazenar e editar aquele valor). É na verdade algo que penso em implementar um dia no editor de código GLSL e visualizador de shaders que mentionei alguns parágrafos atrás.
 
 
-### Summary of GUIFT/stand-in widgets
+### Resumindo GUIFT/stand-in widgets
 
 Em resumo, a abordagem GUIFT/stand-in widgets permite a desenvolvedores oferecer interfaces gráficas a seus usuários sem a necessiade de gerir tanto código de interface gráfica.
 
@@ -109,9 +107,7 @@ Não há necessidade de projetar e gerir diferentes layouts para interfaces grá
 - posicionamento do texto e widgets do modo que os usuários pediram
 
 
-## Use-case: swshi (sushi), a GLSL code/shader editor and viewer
-
-Now let's explore a real published piece of software which employs the GUIFT/stand-in widgets approach, called swshi (sushi) which stands for **S**tand-in **W**idgets **SH**ader **I**nterface.
+## Estudo de caso: swshi (sushi), a GLSL code/shader editor and viewer
 
 Agora vamos explorar um software real já publicado que emprega a abordagem GUIFT/stand-in widgets, chamado swshi (sushi) que é a sigla para **S**tand-in **W**idgets **SH**ader **I**nterface (isto é, interface de stand-in widgets para shaders).
 
@@ -120,7 +116,7 @@ Mais precisamente, chama-se p3dswshi (o "p3d" é abreviação de Panda3D, porque
 Ele permite que usuários vejam e editem o código GLSL utilizando widgets, assim como também que visualizem os shaders correspondentes rodando em tempo real, tudo no framework Panda3D. No momento em que escrevo ele acaba de alcançar a versão 1.0 beta e já ter sido lançado ao público quase simultaneamente com o lançamento deste ensaio.
 
 
-### Presenting the app
+### Apresentando o app
 
 Nos GIFs abaixo você pode ver o app em ação. Neles, o ponteiro do mouse é utilizado para clicar e arrastar sobre os widgets a fim de mudar os valores no código GLSL para um fragment shader (shader de fragmentos). O código se atualiza instantaneamente e o shader é também gerado novamente e reaplicado aos visuais, mostrando as mudanças em tempo real.
 
@@ -205,7 +201,7 @@ Já que quando este ensaio for lançado o próprio swshi terá sido lançado qua
 Adicionalmente, também é um importante degrau na minha jornada no sentido de entender programação gráfica e criar o editor de shaders completo baseado em nós para Panda3D.
 
 
-## Final words
+## Palavras finais
 
 Como explorado aqui, uma vez que você tenha desenvolvido uma boa base de widgets e os serviços necessários para gerí-los e posicioná-los numa interface 2D de acordo com pistas fornecidas por usuários, você terá uma aplicação poderosa e flexível que segue a abordagem GUIFT/stand-in widgets.
 

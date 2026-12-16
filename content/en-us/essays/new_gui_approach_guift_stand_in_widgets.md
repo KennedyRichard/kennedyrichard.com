@@ -102,7 +102,7 @@ No need to design and manage different layouts for constantly evolving graphical
 - laying out the text and the requested widgets as defined by the users
 
 
-## Use-case: swshi (sushi), a GLSL code/shader editor and viewer
+## Case study: swshi (sushi), a GLSL code/shader editor and viewer
 
 Now let's explore a real published piece of software which employs the GUIFT/stand-in widgets approach, called swshi (sushi) which stands for **S**tand-in **W**idgets **SH**ader **I**nterface.
 
