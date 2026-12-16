@@ -81,9 +81,9 @@ As GUIFT/stand-in widgets is just an approach and not tied to languages, paradig
 
 Although GUIFT/stand-in widgets are not tied to any particular designs, in this brief section I'll present some extra pieces of advice that I think would help implementations.
 
-First, for the hints provided by users, make it as simple as possible and as non-disruptive as possible for the contents of the text in question. For instance, as well see in a section further ahead, I developed a GUIFT/Stand-in widget software to edit GLSL code (shader code) and I use comments as hints specifying which widgets to use. Since comments in GLSL code are ignored, such hints are non-disruptive to the normal usage of that text.
+First, for the hints provided by users, make it as simple as possible and as non-disruptive as possible for the contents of the text in question. For instance, as we'll see in a section further ahead, I developed a GUIFT/stand-in widget software to edit GLSL code (shader code) and I use comments as hints specifying which widgets to use. Since comments in GLSL code are ignored, such hints are non-disruptive to the normal usage of that text.
 
-For text formats that don't include comments, like JSON, you have to be creative and devise alternative ways to provide such hints. For instance, you can require the user to define JSON objects with `"widget-hint"` and `"value"` fields wherever the user want a widget to represent a value.
+For text formats that don't include comments, like JSON, you have to be creative and devise alternative ways to provide such hints. For instance, you can require the user to define JSON objects with `"widget-hint"` and `"value"` fields wherever the user wants a widget to represent a value.
 
 The second advice is to actually avoid guessing which widgets to use. It is fine to have a mode where the app can guess, but I advise against making this the default setting. Instead, demand that users request the widgets they want and where they want to deploy them in the text via comments, or at least encourage it. The reason for that is that, like I said previously, some values/excerpts only make sense in conjunction with other values and replacing all possible excerpts with widgets could be needlessly resource-intensive.
 
@@ -106,7 +106,7 @@ No need to design and manage different layouts for constantly evolving graphical
 
 Now let's explore a real published piece of software which employs the GUIFT/stand-in widgets approach, called swshi (sushi) which stands for **S**tand-in **W**idgets **SH**ader **I**nterface.
 
-More precisely, it is called p3dswshi (the "p3d" parts is short for Panda3D, because it is implemented on top of the Panda3D framework, used with the Python programming language).
+More precisely, it is called p3dswshi (the "p3d" part is short for Panda3D, because it is implemented on top of the Panda3D framework, used with the Python programming language).
 
 It allows users to see and edit the GLSL code using widgets, as well as visualize the corresponding shaders running in real time, all within the Panda3D framework. At the time of writing it just reached version 1.0 beta and should've been released to the public almost simultaneously with the release of this essay.
 
