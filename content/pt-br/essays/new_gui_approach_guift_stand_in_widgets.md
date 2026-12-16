@@ -122,76 +122,76 @@ Ele permite que usuários vejam e editem o código GLSL utilizando widgets, assi
 
 ### Presenting the app
 
-<!--
-### TODO keep translating
--->
+Nos GIFs abaixo você pode ver o app em ação. Neles, o ponteiro do mouse é utilizado para clicar e arrastar sobre os widgets a fim de mudar os valores no código GLSL para um fragment shader (shader de fragmentos). O código se atualiza instantaneamente e o shader é também gerado novamente e reaplicado aos visuais, mostrando as mudanças em tempo real.
 
+<img class="mx-auto d-block" alt="GIF animado mostrando o uso do app p3dswshi (mais especificamente, os widgets do tipo unit float slider)." src="https://i.imgur.com/OYR8qf9.gif" />
 
-In the GIF below you can see the app in action. In it, the mouse pointer is used to drag on the widgets to change the values on the GLSL code for a fragment shader. The code updates instantly and the shader is also regenerated and reapplied to the visuals, showing the changes in real time.
+<img class="mx-auto d-block" alt="GIF animado mostrando o uso do app p3dswshi (mais especificamente, o widget de campo de entrada para inteiros e números de ponto flutuante/floats)." src="https://i.imgur.com/74yCmMf.gif" />
 
-<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the unit float slider widgets)." src="https://i.imgur.com/OYR8qf9.gif" />
+<img class="mx-auto d-block" alt="GIF animado mostrando o uso do app p3dswshi (mais especificamente, o widget de seleção de cor)." src="https://i.imgur.com/0nrVrsJ.gif" />
 
-<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the int float entry widget)." src="https://i.imgur.com/74yCmMf.gif" />
+Para editar seus próprios shaders no app usuárias precisam seguir 02 passos.
 
-<img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the color selector widget)." src="https://i.imgur.com/0nrVrsJ.gif" />
+Primeiro, precisam fornecer seus próprios arquivos de shaders do tipo vertex e fragment e editar um modelo pronto de script bem curto que utilizam para configurar suas própria visualização customizada (o script em si tem 230 linhas, das quais somente 30 são código de fato e o resto é documentação ao circumdando e explicando essas linhas de código).
 
-In order to edit their own shaders on the app the users need to follow 02 steps.
+Depois disso, tudo que precisam é adicionar comentários aos seus arquivos de shaders indicando onde colocar um widget e configurações extra opcionais para aquele widget.
 
-First, they need to provide their own vertex and fragment shader files and edit a very tiny script template that they use to set up their custom visualization (the script itself has 230 lines, of which only 30 are actual code and the rest is documentation surrounding and explaining those lines of code).
-
-After that, all they need is to add comments to their shader files indicating where to put a widget and optional extra configurations for that widget.
-
-For instance, this is an excerpt of the fragment shader file shown in the GIF:
+Por exemplo, este é um trecho do shader do tipo fragment mostrado nos GIFs:
 
 ```glsl
 const float outerRadius = 0.65; // swshi: unit float slider
 const float innerRadius = 0.3; // swshi: unit float slider; value_range=300
 ```
 
-Those comments tell p3dswshi to put a "unit float slider" widget on the line with the `outerRadius` constant and another "unit float slider" on the line with the `innerRadius` constant. Unit float slider is a widget that allows the user to pick a floating value such that `0.0 <= value <= 1.0`.
+Esses comentários dizem ao p3dswshi para colocar um widget do tipo "unit float slider" (slider de floating no intervalo de unidade) na linha com a constante `outerRadius` e outro "unit float slider" na linha com a constante `innerRadius`. Slider de floating no intervalo de unidade é um widget que permite ao usuário selecionar um valor de ponto flutuante de maneira que o valor se encontre no intervalo `0.0 <= valor <= 1.0`.
 
-Note that the comment on the line of the `innerRadius` constant also requests the value range of the widget to be 300, instead of the default one. This means the draggable area of the slide will be 300 pixels wide, providing a higher precision of the values provided in that `0.0 <= value <= 1.0` range.
+Note que o comentário na linha da constante `innerRadius` também solicita que o intervalo de valor seja 300, ao invés do intervalo padrão. Isso significa que a área arrastável do slider será de 300 pixels de comprimento, oferecendo uma maior precisão pros valores disponibilizados no intervalo `0.0 <= valor <= 1.0`.
 
 
-### Analysis
+### Análise
 
-Rather than dividing this section further into separate pros and cons subsections, I'll present the pros and cons together as I discuss each relevant detail of the analysis of this case study, specially since what is a pro and con in this case ultimately depends on your needs (I'll explain this in more detail as this discussion advances).
+Ao invés de dividir esta seção em subseções listando as vantagens e desvantagens separadamente, apresentarei os "prós" e os "contras" juntos à medida em que discuto cada detalhe relevante da análise deste estudo de caso, especialmente já que o que é uma vantagem ou uma desvantagem neste caso depende em última análise de suas necessidades (explicarei isso em mais detalhes à medida que esta discussão avança).
 
-First of all the whole p3dswshi app consists of only roughly 250 Kb of code plus a bit more than 1Mb of data (the vast majority of which consists of font files). Of course it should increase more and more as time goes, but look at what can already be achieved with so little code. Also, the future increase in size expected is mostly due to the addition of new kinds of widgets. Not many complex subsystems need to be added, just modular widgets whose functionality consists of editing and holding specific kinds of values.
+Antes de tudo todo o app p3dswshi consiste em apenas mais ou menos 250 Kb de código mais um pouco mais de 1Mb de dados (a grande maioria dos quais consiste em arquivos de fontes de texto). É claro que deve aumentar mais e mais à medida que o tempo avança, mas veja o que já pode ser alcançado com tão pouco código. Adicionalmente, o aumento futuro no tamanho esperado é em sua maior parte devido à adição de novos tipos de widgets. Não será preciso adicionar muitos subsistemas complexos, apenas widgets modulares cuja funcionalidade consiste em editar e armazenar tipos de valores específicos.
 
-The reason for that is that there isn't actually much GUI code to manage. One immediate advantage of the GUIFT approach, as we already discussed, is that you only need to build a base on top of which the text and the widgets are displayed. All the rest is generated automatically for each file the user loads, according to the comments contained on the files.
+A razão para isto é que não há na verdade muito código de interface gráfica para administrar. Uma vantagem imediata da abordagem GUIFT, como já discutimos, é que você só precisa construir a base sobre a qual o texto e os widgets são exibidos. Todo o resto é gerado automaticamente para cada arquivo o usuário carrega, de acordo com os comentários nos arquivos.
 
-This means that despite being a simple app, it can load and edit very complex GLSL code with complex configurations of widgets to edit the underlying values. All of that supported complexity comes at way less cost than we'd incur if we were to build a full-fledged shader editor app.
+Isso significa que ainda que seja um app simples, ele pode carregar e editar código GLSL muito complexo como configurações complexas dos widget para editar os valores. Toda essa complexidade suportada vem com menos custo do que incorreríamos se fôssemos construir um app editor de shader completo.
 
-Let me give more useful context on this project to help our analysis: one of my goals in the future is to actually create a full-fleded node-based shader editor for Panda3D. I probably already have most of the skills needed to build all the GUI code such project would require, but because I lack in graphics programming knowledge, I can't do it right away. In other words, it doesn't matter that I have the skills to write complex GUI systems if I don't understand the underlying purpose they'd be serving.
+Me permita te dar ainda mais contexto útil sobre este projeto a fim de contribuir com nossa análise: um dos meus objetivos no futuro é na verdade a criação de um editor completo baseado em nós para a edição de shaders no Panda3D. Eu provavelmente já tenho a maioria das abilidades necessários para construir todo o código de interface gráfica tal projeto iria requerer, porém dada minha falta de conhecimento em programação gráfica não posso fazê-lo neste exato momento. Em outras palavras, não importa o fato de que tenho as abilidades necessários para escrever todos os sistemas complexos da interface gráfica se não entendo o propósito interno a que eles estariam servindo.
 
-That's why I set out to just keep studying shaders, their pipeline and also graphics programming in general, while gathering ideas and also studying existing solutions in order to learn from their success/failures/mistakes.
+É por isso que dei início a uma jornada dedicada apenas ao estudo de shaders, seu pipeline e também programção gráfica em geral, enquanto junto idéias e também estudo soluções existentes a fim de aprender com seus sucessos/fracassos/erros.
 
-If I were to keep just studying I would probably attain the needed knowledge in a couple of years or more and need a few extra years to build it (all those years are needed because I also split my time between a few open-source projects I created and maintain, that is, I can't commit all my free time to this single project). However, with a fraction of that time one can understand just enough about...
+Se fosse continuar só estudando eu provavelmente alcançaria o conhecimento necessário em mais ou menos dois anos ou um pouco mais e precisaria de alguns anos extra para construir aquilo (todos esses seriam necessários porque também divido meu tempo entro alguns projetos de código aberto que criei e mantenho, isto é, não posso dedicar todo meu tempo livre a este único projeto). No entanto, com uma fração desse tempo alguém é capaz de entender o suficiente sobre...
 
-- GLSL code (the shader language used here)
-- the shader pipeline
-- GUI coding in Panda3D (I actually spinned my own custom solution)
+- código GLSL (a linguagem de shader utilizada aqui)
+- o pipeline dos shaders
+- código para interfaces gráficas no Panda3D (na verdade, criei minha própria solução customizada)
 
-...in order to build a GUIFT interface to GLSL code that also doubles down as a real-time visualization of that code. In fact, it took me roughly 04 months to create swshi and reach version 1.0 beta.
+...a fim de construir uma interface GUIFT para código GLSL que ainda serve como uma visualização em tempo real daquele código. De fato, levei mais ou menos uns 04 meses para criar o swshi e alcançar a versão 1.0 beta.
 
-And now, just like that, by employing the GUIFT/stand-in widgets approach, each GLSL vertex or fragment shader file can become is its own GUI. It is like for the price of creating a single interface I was reward with innumerable interfaces, each tailored to the specific GLSL file from which it is born (according to the user choices of widgets).
+E agora, só com isso, por meio do emprego da abordagem GUIFT/stand-in widgets, cada arquivo de shader GLSL do tipo vertex e fragment pode se tornar sua própria interface gráfica. Pelo preço de uma interface fui recompensado com inúmeras interfaces, cada uma feita especificamente para o arquivo GLSL que lhe dá vida (de acordom com as escolhas do usuário acerca dos widgets).
 
-And for all that gain, I didn't have to write a very complex GUI. All I did was writing a GUI that loads the GLSL code and displays it interleaved with widgets that hold and controls parts of code. I didn't even need to write code to make sense of GLSL code, since there already existed a library to do that (Pygments with its GLSL lexer).
+E para todo esse ganho, não tive de escrever código de interface gráfica muito complexo. Tudo que fiz foi escrever uma interface gráfica que carrega o código GLSL e o exibe intercalado com wigdets que armazenam e controlam parte do código. Nem mesmo precisei escrever código que entendesse o formato GLSL, uma vez que já havia uma biblioteca para fazer isso (Pygments, com seu lexer/analizador léxico GLSL).
 
-The users as well don't need to learn complex GUI APIs nor manage any GUI systems in order to edit and visualize their shaders in real-time using widgets. As explained previously, all they need is to add comments in specific parts of their code in order to tell `swshi` where to put the widgets and which extra configurations to use.
+Usuárias também não precisam aprender APIs complexos de interfaces gráficas nem administrar quaisquer sistemas de interface gráfica para que possam editar e visualizar seus shaders em tempo real utilizando widgets. Como explicado anteriormente, tudo que precisam é adicionar comentários em partes específicas de seu código para dizer ao swshi onde colocar os widgets e quais configurações extras utilizar.
 
-But are there drawbacks or things that this app lack as far as shader editing is concerned? Of course, but as I mentioned later, what is a pro or a con here depends on each specific case. In other words, for some people, swshi probably provides all they need for shader editing.
+Mas haveriam desvantagens ou coisas que faltam neste app no que se refere à edição de shaders? Claro, mas como mencionei antes, o que é um pró ou um contra aqui depende de cada caso especificamente. Em outras palavras, para algumas pessoas, swshi provavelmente provê tudo que elas precisam para edição de shaders.
 
-For instance, since in the future I also want to create a full-fledged node-based shader editor app for Panda3D (let's call it "node editor" for short, from now on), let's compare such solutions.
+Por exemplo, como no futuro também quero criar um editor de shaders completo baseado em nós para Panda3D (vamos chamá-lo de "editor de nós" para facilitar, apartir de agora), vamos comparar tais soluções.
 
-A node editor would allow people to not only use widgets to hold and edit values, but also change the whole algorithm at will by combining different nodes and changing how the data traves the node graph. In that sense, the node editor could be seen as a more complete solution, a superset of the features provided by swshi. However, that only applies if you don't have the algorithm figured out. In that case, you would indeed benefit from being able to combine different nodes until you achieve the result you needed.
+Um editor de nós permitiria às pessoas não apenas utilizar widgets para armazenar e editar valores, mas também mudar o algoritmo inteiro à vontade por meio da combinação de diferentes nós e mudando como os dados viajam pelo grafo. Neste sentido, o editor de nós poderia ser visto como uma solução mais completa, um superconjunto das funcionalidades providas pelo swshi. No entanto, isso só se aplica se você não tem o algoritmo pronto. Nesse caso, você de fato se beneficiaria de ser capaz de combinar diferentes nós até alcançar o resultado que precisasse.
 
-However, if you have the algorithm already figured out, you would then mostly worry about changing the values in order to fine-tune your solution.
+No entanto, se você já tem o algoritmo pronto, você então se preocuparia muito mais em mudar os valores a fim de refinar sua solução.
 
-That is, for some people, a full-fledged node-based shader editor would be required. For others, swshi would probably be enough.
+Isto é, para algumas pessoas, um editor de shaders completo baseado em nós seria necessário. Para outras, swshi provavelmente seria suficiente.
 
-There are even cases where a combination of both would be desirable. Let's explore that.
+Há até mesmo casos onde uma combinação de ambos seria desejável. Vamos explorar isso.
+
+<!--
+### TODO keep translating
+-->
+
 
 From my studies of graphics programming and existing software for editing shaders, I've learned that a node editor is sometimes (don't know how often) used as a first step in a larger workflow, rather than the sole solution.
 

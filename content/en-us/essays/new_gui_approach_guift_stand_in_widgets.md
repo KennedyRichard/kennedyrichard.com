@@ -51,7 +51,7 @@ There's more about it: text editors, IDEs and other tools like IMEs (input metho
 
 For instance, text editors and IDEs may offer different alternatives for auto-completion near the text you are typing and IMEs offer different text candidates based on the keys you have pressed so far on your keyboard.
 
-This means that, in a sense, even though the typing area of text editors and IDEs is reserved for inserting and editing text, the deployment of other visual elements is already performed within that text space itself.
+That means that, in a sense, even though the typing area of text editors and IDEs is reserved for inserting and editing text, the deployment of other visual elements is already performed within that text space itself.
 
 Other software applications offer similar capabilities, like spreadsheets. They also offer an interface where the user can insert text, but that same interface is used to transform that text and generate other visual elements like graphs (pie charts, histograms, etc.). Also, they are made for the edition of tabular and numeric data rather than text per se.
 
@@ -113,7 +113,7 @@ It allows users to see and edit the GLSL code using widgets, as well as visualiz
 
 ### Presenting the app
 
-In the GIF below you can see the app in action. In it, the mouse pointer is used to drag on the widgets to change the values on the GLSL code for a fragment shader. The code updates instantly and the shader is also regenerated and reapplied to the visuals, showing the changes in real time.
+In the GIFs below you can see the app in action. In them, the mouse pointer is used to click and drag on the widgets to change the values on the GLSL code for a fragment shader. The code updates instantly and the shader is also regenerated and reapplied to the visuals, showing the changes in real time.
 
 <img class="mx-auto d-block" alt="Animated GIF showing usage of p3dswshi app (more specifically, the unit float slider widgets)." src="https://i.imgur.com/OYR8qf9.gif" />
 
@@ -127,7 +127,7 @@ First, they need to provide their own vertex and fragment shader files and edit 
 
 After that, all they need is to add comments to their shader files indicating where to put a widget and optional extra configurations for that widget.
 
-For instance, this is an excerpt of the fragment shader file shown in the GIF:
+For instance, this is an excerpt of the fragment shader file shown in the GIFs:
 
 ```glsl
 const float outerRadius = 0.65; // swshi: unit float slider
@@ -136,16 +136,16 @@ const float innerRadius = 0.3; // swshi: unit float slider; value_range=300
 
 Those comments tell p3dswshi to put a "unit float slider" widget on the line with the `outerRadius` constant and another "unit float slider" on the line with the `innerRadius` constant. Unit float slider is a widget that allows the user to pick a floating value such that `0.0 <= value <= 1.0`.
 
-Note that the comment on the line of the `innerRadius` constant also requests the value range of the widget to be 300, instead of the default one. This means the draggable area of the slide will be 300 pixels wide, providing a higher precision of the values provided in that `0.0 <= value <= 1.0` range.
+Note that the comment on the line of the `innerRadius` constant also requests the value range of the widget to be 300, instead of the default one. This means the draggable area of the slider will be 300 pixels wide, providing a higher precision of the values provided in that `0.0 <= value <= 1.0` range.
 
 
 ### Analysis
 
-Rather than dividing this section further into separate pros and cons subsections, I'll present the pros and cons together as I discuss each relevant detail of the analysis of this case study, specially since what is a pro and con in this case ultimately depends on your needs (I'll explain this in more detail as this discussion advances).
+Rather than dividing this section further into separate pros and cons subsections, I'll present the pros and cons together as I discuss each relevant detail of the analysis of this case study, specially since what is a pro or a con in this case ultimately depends on your needs (I'll explain this in more detail as this discussion advances).
 
 First of all the whole p3dswshi app consists of only roughly 250 Kb of code plus a bit more than 1Mb of data (the vast majority of which consists of font files). Of course it should increase more and more as time goes, but look at what can already be achieved with so little code. Also, the future increase in size expected is mostly due to the addition of new kinds of widgets. Not many complex subsystems need to be added, just modular widgets whose functionality consists of editing and holding specific kinds of values.
 
-The reason for that is that there isn't actually much GUI code to manage. One immediate advantage of the GUIFT approach, as we already discussed, is that you only need to build a base on top of which the text and the widgets are displayed. All the rest is generated automatically for each file the user loads, according to the comments contained on the files.
+The reason for that is that there isn't actually much GUI code to manage. One immediate advantage of the GUIFT approach, as we already discussed, is that you only need to build a base on top of which the text and the widgets are displayed. All the rest is generated automatically for each file the user loads, according to the comments in the files.
 
 This means that despite being a simple app, it can load and edit very complex GLSL code with complex configurations of widgets to edit the underlying values. All of that supported complexity comes at way less cost than we'd incur if we were to build a full-fledged shader editor app.
 
@@ -161,17 +161,17 @@ If I were to keep just studying I would probably attain the needed knowledge in 
 
 ...in order to build a GUIFT interface to GLSL code that also doubles down as a real-time visualization of that code. In fact, it took me roughly 04 months to create swshi and reach version 1.0 beta.
 
-And now, just like that, by employing the GUIFT/stand-in widgets approach, each GLSL vertex or fragment shader file can become is its own GUI. It is like for the price of creating a single interface I was reward with innumerable interfaces, each tailored to the specific GLSL file from which it is born (according to the user choices of widgets).
+And now, just like that, by employing the GUIFT/stand-in widgets approach, each GLSL vertex or fragment shader file can become is its own GUI. For the price of creating a single interface I was reward with innumerable interfaces, each tailored to the specific GLSL file from which it is born (according to the user choices of widgets).
 
 And for all that gain, I didn't have to write a very complex GUI. All I did was writing a GUI that loads the GLSL code and displays it interleaved with widgets that hold and controls parts of code. I didn't even need to write code to make sense of GLSL code, since there already existed a library to do that (Pygments with its GLSL lexer).
 
-The users as well don't need to learn complex GUI APIs nor manage any GUI systems in order to edit and visualize their shaders in real-time using widgets. As explained previously, all they need is to add comments in specific parts of their code in order to tell `swshi` where to put the widgets and which extra configurations to use.
+The users as well don't need to learn complex GUI APIs nor manage any GUI systems in order to edit and visualize their shaders in real-time using widgets. As explained previously, all they need is to add comments in specific parts of their code in order to tell swshi where to put the widgets and which extra configurations to use.
 
-But are there drawbacks or things that this app lack as far as shader editing is concerned? Of course, but as I mentioned later, what is a pro or a con here depends on each specific case. In other words, for some people, swshi probably provides all they need for shader editing.
+But are there drawbacks or things that this app lack as far as shader editing is concerned? Of course, but as I mentioned earlier, what is a pro or a con here depends on each specific case. In other words, for some people, swshi probably provides all they need for shader editing.
 
 For instance, since in the future I also want to create a full-fledged node-based shader editor app for Panda3D (let's call it "node editor" for short, from now on), let's compare such solutions.
 
-A node editor would allow people to not only use widgets to hold and edit values, but also change the whole algorithm at will by combining different nodes and changing how the data traves the node graph. In that sense, the node editor could be seen as a more complete solution, a superset of the features provided by swshi. However, that only applies if you don't have the algorithm figured out. In that case, you would indeed benefit from being able to combine different nodes until you achieve the result you needed.
+A node editor would allow people to not only use widgets to hold and edit values, but also change the whole algorithm at will by combining different nodes and changing how the data traverses the node graph. In that sense, the node editor could be seen as a more complete solution, a superset of the features provided by swshi. However, that only applies if you don't have the algorithm figured out. In that case, you would indeed benefit from being able to combine different nodes until you achieve the result you needed.
 
 However, if you have the algorithm already figured out, you would then mostly worry about changing the values in order to fine-tune your solution.
 
