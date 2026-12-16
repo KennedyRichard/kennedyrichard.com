@@ -13,7 +13,7 @@ keywords: GUI
           swshi
           p3dswshi
 description: Ensaio sobre uma nova abordagem proposta para interfaces gráficas (sigla GUI em inglês) chamada GUIFT ou stand-in widgets (widgets substitutos/representantes)
-publish-date: 2026-12-15
+publish-date: 2026-12-16
 include-comment-section: True
 
 
@@ -188,39 +188,33 @@ Isto é, para algumas pessoas, um editor de shaders completo baseado em nós ser
 
 Há até mesmo casos onde uma combinação de ambos seria desejável. Vamos explorar isso.
 
-<!--
-### TODO keep translating
--->
+Em meus estudos de programação gráfica e softwares existentes para edição de shaders aprendi que um editor de nós é às vezes (não sei quão frequentemente) utilizado como um primeiro passo num fluxo de trabalho maior, ao invés de uma solução isolada.
 
+Isto é, você trabalha no editor de nós criando seu shader (vamos assumir que você é uma designer), e uma vez que esteja satisfeita com seus resultados você repassa seu trabalho para uma programadora que irá refatorar sua solução para que seja otimizada para o projeto correspondente.
 
-From my studies of graphics programming and existing software for editing shaders, I've learned that a node editor is sometimes (don't know how often) used as a first step in a larger workflow, rather than the sole solution.
+Isso é necessário porque os nós representam operações de alto nível que funcionam independentemente umas das outras, de maneira que recriam e/ou copiam dados desnecessariamente entre elas, assim como também repetem certas operações desnecessariamente (possivelmente muitas vezes). Por conta de tudo isso, há um estágio posterior nesse fluxo de trabalho (ou ao menos deveria haver!) onde alguém tem de simplificar/refatorar toda aquela bagunça, seja na forma de código GLSL final refatorado ou the um próprio layout de nós refatorado e reorganizado para ter mais performance e ser mais fácil de ler e manter.
 
-That is, you work on the node editor creating your shader (let's assume you are a designer), and once you are satisfied with your results you handle your work to a programmer that will refactor your solution so it is optimized for the corresponding project.
+Para os casos nos quais a solução final desejada será apresentada como código GLSL refatorado em que um programador trabalhou, swshi pode ser integrada nesse fluxo de trabalho: tendo em mãos o código gerado a partir do layout de nós, o programador poderia então iniciar a refatoração do código no seu editor de texto ou IDE preferido, enquanto ao mesmo tempo ou em intervalos carrega o código no swshi para experimentação com a edição de valores específicos a fim de garantir o shader ainda funciona como esperado ou mesmo para permitir que o shader seja melhorado no processo.
 
-This is necessary because the nodes represent high-level operations that work independently of each other, and thus recreate and/or copy data needlessly amongst them, as well as repeat certain operations needlessly (possibly many times over). Because of all of that, there is a later stage in that workflow (or at least there should be!) where someone has to simplify/refactor all that mess, be it in the form of the final GLSL code refactored or the node graph itself refactored and reorganized to be more performant and easier to read and maintain.
+Em outras palavras, só porque swshi é um projeto de escopo menor comparado a um editor de nós, não significa que é uma solução inferior. Novamente, isso tudo depende de cada caso.
 
-For the cases where the final solution desired will be presented as refactored GLSL code that a programmer worked on, then swshi can be integrated into that workflow: with the code generated from the node graph at hand, the programmer could then begin refactoring the code in their preferred text editor or IDE, while at same time or at intervals load the code into swshi for experimentation with editing specific values to make sure the shader still works as expected or even to allow the shader to be improved in the process.
+Tudo isso significa que mesmo quando eu criar um editor de shaders baseado em nós, swshi ainda terá valor por si mesmo. Há outra vantagem: quando eu chegar num nível em que seja capaz de criar um editor de shaders completo baseado em nós eu já terei criado muitos widgets a partir do meu trabalho no swshi, widgets que eu também posso usar no editor de nós.
 
-In other words, just because swshi is a project of smaller scope compared to a node editor, doesn't mean it is an inferior solution. Again, it all depends on each case.
+Já que quando este ensaio for lançado o próprio swshi terá sido lançado quase no mesmo tempo, ainda haverá muito feedback a ser colhido dos usuários e da comunidade Panda3D a fim de melhorar esta análise ainda mais. Não obstante, independente da recepção, adoção e feedback, acredito que este é um projeto que oferece bastante considerando quão relativamente pequenos são seu tamanho e escopo/complexidade, sendo capaz de tornar quase qualquer arquivo GLSL numa interface para sua própria edição, acompanhado de uma visualização em tempo real e relativa facilidade de posicionar e configurar widgets para edição.
 
-All of this also means that even when I create a node-based shader editor, swshi will still be valuable on its own. There's another plus: by the time I get to a point where I'm able to create a full-fledged node-based shader editor, I'll already have created a lot of widgets from my work on swshi, widgets that I can use on the node editor as well.
-
-Since by the time this essay is released swshi itself will have been release almost at the same time, there's still a lot of feedback from users and the Panda3D community that I have to gather in order to improve this analysis even more. Nonetheless, regardless of reception, adoption and feedback, I think this is a project that provides a lot considering its relative small size and small scope/complexity, being able to turn almost any GLSL file into a interface for its own edition, with accompanying real-time visualization and relative ease to place and configure widgets for the edition.
-
-Morever, its also an important stepping stone in my journey towards grasping graphics programming and creating the full-fledged node-based shader editor for Panda3D.
+Adicionalmente, também é um importante degrau na minha jornada no sentido de entender programação gráfica e criar o editor de shaders completo baseado em nós para Panda3D.
 
 
 ## Final words
 
-As explored here, once you develop a good base of widgets and the underlying services to manage them and lay them in a 2D interface according to hints provided by users, you'll have a powerful and flexible application that follows the GUIFT/stand-in widgets approach.
+Como explorado aqui, uma vez que você tenha desenvolvido uma boa base de widgets e os serviços necessários para gerí-los e posicioná-los numa interface 2D de acordo com pistas fornecidas por usuários, você terá uma aplicação poderosa e flexível que segue a abordagem GUIFT/stand-in widgets.
 
-It will be as though every piece of text that your app can load and edit works as its own distinct application. Instead of delivering GUI software whose geometry/layout/GUI subsystems you'll have to maintain indefinitely, you'll only have to focus on working on the individual pieces (widgets) that make it up and let your users take advantage of your app to instantly lay out 2D interfaces to edit their text just as though they are putting Lego pieces together.
+Será como se todo texto que seu app pode carregar e editar funcionasse como sua própria distinta aplicação. Ao invés de entregar software de interface gráfica cujos subsistemas de geometria/layout/interface gráfica você terá de manter indefinidamente, você só precisará focar em trabalhar nos peças individuais (widgets) que formam o conjunto e deixar que seus usuários aproveitem seu app para definir interfaces 2D para editar seus textos como se estivessem pondo peças de Lego juntas.
 
-More importantly, there'll be no need for GUI programming for your users to be able to access a custom GUI built for their needs with the requested widgets.
+Mais importante que isso, não haverá nenhuma necessidade de programação de interfaces gráficas por parte de seus usuários para que possam accessar uma interface gráfica customizada construída para suas necessidades com os widgets solicitados.
 
-I believe it is also both desirable and useful that an intermediary approach like GUIFT/stand-in widgets can be conceived, that is, something between fully text-based and fully graphics-based. This way, whenever appropriate, people can choose a middle ground instead of going all in in either direction (specially in the GUI direction which, as we discussed, is more time-consuming and prone to become unmaintainable).
+Acredito que é tanto desejável quanto útil que uma abordagem intermediária como GUIFT/stand-in widgets pode ser concebida, isto é, algo entre completamente basead em texto e completamente baseado em gráficos. Desta maneira, sempre que apropriado, as pessoas podem escolher um meio-termo ao invés de apostar tudo em uma das direções (especialmente na direção de uma interface gráfica que, como discutimos, consome mais tempo e é mais suscetível a se tornar de impossível manutenção).
 
-Wouldn't it be great if people could come up with more approaches like that?
+Não seria maravilhoso se as pessoas pudessem conceber mais abordagens como esta?
 
-If you found this essay interesting and want to help support my work as an open-source maintainer, you can find me on [Patreon](https://patreon.com/KennedyRichard), GitHub [sponsors](https://github.com/sponsors/KennedyRichard) and other websites like those that you can find on [https://indiesmiths.com/donate](https://indiesmiths.com/donate).
-
+Se você achou este ensaio interessante e quer ajudar a manter meu trabalho como um mantenedor de projetos de código aberto, você me encontra no [Patreon](https://patreon.com/KennedyRichard), GitHub [sponsors](https://github.com/sponsors/KennedyRichard), [Apoia-se](https://apoia.se/kennedyrichard) e outros websites como esses que você encontra listados aqui [https://indiesmiths.com/pt-br/doe](https://indiesmiths.com/pt-br/doe).

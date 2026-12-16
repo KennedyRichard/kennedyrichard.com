@@ -9,7 +9,7 @@ keywords: GUI
           swshi
           p3dswshi
 description: Essay on a new proposed approach to graphical user interfaces (GUIs) called GUIFT or stand-in widgets
-publish-date: 2026-12-15
+publish-date: 2026-12-16
 include-comment-section: True
 
 
@@ -185,7 +185,7 @@ That is, you work on the node editor creating your shader (let's assume you are 
 
 This is necessary because the nodes represent high-level operations that work independently of each other, and thus recreate and/or copy data needlessly amongst them, as well as repeat certain operations needlessly (possibly many times over). Because of all of that, there is a later stage in that workflow (or at least there should be!) where someone has to simplify/refactor all that mess, be it in the form of the final GLSL code refactored or the node graph itself refactored and reorganized to be more performant and easier to read and maintain.
 
-For the cases where the final solution desired will be presented as refactored GLSL code that a programmer worked on, then swshi can be integrated into that workflow: with the code generated from the node graph at hand, the programmer could then begin refactoring the code in their preferred text editor or IDE, while at same time or at intervals load the code into swshi for experimentation with editing specific values to make sure the shader still works as expected or even to allow the shader to be improved in the process.
+For the cases where the final solution desired will be presented as refactored GLSL code that a programmer worked on, swshi can be integrated into that workflow: with the code generated from the node graph at hand, the programmer could then begin refactoring the code in their preferred text editor or IDE, while at same time or at intervals load the code into swshi for experimentation with editing specific values to make sure the shader still works as expected or even to allow the shader to be improved in the process.
 
 In other words, just because swshi is a project of smaller scope compared to a node editor, doesn't mean it is an inferior solution. Again, it all depends on each case.
 
@@ -193,7 +193,7 @@ All of this also means that even when I create a node-based shader editor, swshi
 
 Since by the time this essay is released swshi itself will have been release almost at the same time, there's still a lot of feedback from users and the Panda3D community that I have to gather in order to improve this analysis even more. Nonetheless, regardless of reception, adoption and feedback, I think this is a project that provides a lot considering its relative small size and small scope/complexity, being able to turn almost any GLSL file into a interface for its own edition, with accompanying real-time visualization and relative ease to place and configure widgets for the edition.
 
-Morever, its also an important stepping stone in my journey towards grasping graphics programming and creating the full-fledged node-based shader editor for Panda3D.
+Moreover, it is also an important stepping stone in my journey towards grasping graphics programming and creating the full-fledged node-based shader editor for Panda3D.
 
 
 ## Final words
